@@ -2968,6 +2968,7 @@ function route(){
   if(p[0]==='t'&&p[1]){var tt=toolById(p[1]);if(tt)return {v:'tool',t:tt};return {v:'home'};}
   if(p[0]==='p')return {v:'progress'};
   if(p[0]==='i')return {v:'install'};
+  if(p[0]==='lic')return {v:'lic'};
   return {v:'home'};
 }
 
@@ -3021,7 +3022,9 @@ function renderHome(){
   h+='<div class="sec-title"><h2>التحويلات</h2><span>في الاتجاهين</span></div><div class="tiles">';
   h+='<button class="ctile" data-go="#/t/convert" style="grid-column:1 / -1"><span class="ci">🔁</span><span class="cn">التحويلات الهندسية</span><span class="cm">مللي/سنتي/متر/بوصة، الوزن، الضغط (بار/psi)، الحرارة، والمساحة</span></button>';
   h+='</div>';
-  h+='<div class="foot">الملف شغال من غير نت. تقدمك محفوظ على التليفون.<br>الصور الفوتوغرافية من ويكيميديا كومنز بتراخيصها — الكريدت والروابط تحت كل صورة، والتفاصيل في صفحة المعلومات.</div>';
+  h+='<div class="sec-title"><h2>عن التطبيق</h2><span>الحقوق</span></div>';
+  h+='<button class="lrow" data-go="#/lic"><span class="num">📷</span><span class="lt">الصور والتراخيص — حقوق كل صورة</span><span class="ch">›</span></button>';
+  h+='<div class="foot">الملف شغال من غير نت. تقدمك محفوظ على التليفون.<br>الصور الفوتوغرافية من ويكيميديا كومنز بتراخيصها — الكريدت والروابط تحت كل صورة، والتفاصيل في صفحة «الصور والتراخيص».</div>';
   V.innerHTML=h;setBar(pc);
   var hq=$('#homeQ'),hg=$('#homeGo');
   if(hg)hg.onclick=function(){
@@ -3174,7 +3177,7 @@ function renderProgress(){
     var c=C[i],rc=readCount(c),l=c.lessons.length,p=Math.round(rc/l*100),q=quizDone(c);
     h+='<div class="prow"><div class="top2"><b style="line-height:1.5">'+c.icon+' '+esc(c.title)+'</b><span>'+(q?('اختبار '+q.score+'/'+q.total):'—')+'</span></div><div class="mini"><i style="width:'+p+'%"></i></div><div style="font-size:.68rem;color:var(--dim2);margin-top:6px">'+rc+' من '+l+' دروس</div></div>';
   }
-  h+='<div class="nav2"><button class="btn" id="reset">مسح التقدم</button></div>';
+  h+='<div class="nav2"><button class="btn" data-go="#/lic">📷 الصور والتراخيص</button><button class="btn" id="reset">مسح التقدم</button></div>';
   V.innerHTML=h;setBar(pc);
   var r=$('#reset');
   if(r)r.onclick=function(){
@@ -3197,15 +3200,22 @@ function renderInstall(){
   h+='<div class="nav2" style="margin-top:14px"><button class="btn ghost" id="reintro">🔊 شوف المقدمة تاني</button></div>';
   h+='<h3>لو الأيقونة مش عايزة تظهر</h3>';
   h+='<p>افتح الرابط من كروم مش من متصفح تاني (متصفح سامسونج أو أوبرا)، وجرب تحدّث كروم. بعض نسخ أندرويد القديمة بتخلي "إضافة إلى الشاشة الرئيسية" بس اختصار عادي، وده برضه شغال.</p>';
-  h+='<h3>الصور والتراخيص</h3>';
+  h+='</div>';
+  V.innerHTML=h;setBar(100);
+  var ri=document.getElementById('reintro');
+  if(ri)ri.addEventListener('click',openIntroAgain);
+}
+
+function renderLic(){
+  TTL.textContent='الصور والتراخيص';SUB.textContent='حقوق كل صورة';
+  var h='<div class="hero"><h1>📷 الصور والتراخيص</h1><div class="tag">الصور الفوتوغرافية جايه من ويكيميديا كومنز، وكل صورة ليها صاحبها وترخيصها.</div></div>';
+  h+='<div class="lesson">';
   h+='<p>الصور الفوتوغرافية في التطبيق جايه من ويكيميديا كومنز (Wikimedia Commons). تحت كل صورة: اسم صاحب الصورة، ورابط صفحة المصدر الأصلية، ورابط نص الترخيص اللي الصورة منشورة بيه.</p>';
   h+='<p>الصور اتظبطت عشان تدخل التطبيق: اتصغّرت لأقصى ضلع 900 بكسل واتعاد ترميزها JPEG بجودة 78، يعني الصورة اللي جوه التطبيق مش النسخة الأصلية.</p>';
   h+='<p>كل صورة ملك صاحبها ومحمية بترخيصها المكتوب تحتها، مش بترخيص التطبيق. تراخيص CC BY وCC BY-SA بتسمح بالاستخدام بشرط ذكر صاحب العمل والترخيص، وCC BY-SA كمان بيلزم إن أي عمل مشتق يبقى بنفس الترخيص.</p>';
   h+='<div class="credit">فكرة وإعداد: م. عاصم عمر شرف<br>© 2026 م. عاصم عمر شرف — جميع الحقوق محفوظة على مواد التطبيق الأصلية: النصوص والجداول والرسومات والأكواد.<br>الصور الفوتوغرافية مش داخلة في ده: كل صورة ملك صاحبها ومترخّصة بترخيصها المكتوب تحتها.</div>';
   h+='</div>';
   V.innerHTML=h;setBar(100);
-  var ri=document.getElementById('reintro');
-  if(ri)ri.addEventListener('click',openIntroAgain);
 }
 
 function setNav(v){
@@ -3220,13 +3230,14 @@ function setNav(v){
 function render(){
   var r=route();
   BACK.hidden=(r.v==='home');
-  setNav(r.v==='progress'?'p':(r.v==='install'?'i':'h'));
+  setNav(r.v==='progress'?'p':(r.v==='install'?'i':(r.v==='lic'?'':'h')));
   if(r.v==='course')renderCourse(r.c);
   else if(r.v==='lesson')renderLesson(r.c,r.i);
   else if(r.v==='quiz')renderQuiz(r.c);
   else if(r.v==='tool')renderTool(r.t);
   else if(r.v==='progress')renderProgress();
   else if(r.v==='install')renderInstall();
+  else if(r.v==='lic')renderLic();
   else renderHome();
   window.scrollTo(0,0);
 }
